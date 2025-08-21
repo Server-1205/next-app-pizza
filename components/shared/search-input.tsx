@@ -1,21 +1,22 @@
-﻿'use client';
-import { cn } from '@/lib/utils';
-import { SearchIcon } from 'lucide-react';
-import Link from 'next/link';
-import { useRef, useState } from 'react';
-import { useClickAway, useDebounce } from 'react-use';
-import { Api } from '../../services/api-client';
-import { Product } from '@prisma/client';
+﻿"use client";
+import { cn } from "@/lib/utils";
+import { SearchIcon } from "lucide-react";
+import Link from "next/link";
+import { useRef, useState } from "react";
+import { useClickAway, useDebounce } from "react-use";
+import { Api } from "../../services/api-client";
+import { Product } from "@prisma/client";
 
 interface Props {
   className?: string;
 }
 
 export const SearchInput = ({ className }: Props) => {
-  const [searchQuery, setSearchQuery] = useState('');
+  const [searchQuery, setSearchQuery] = useState("");
   const [focused, setFocused] = useState(false);
   const [products, setProducts] = useState<Product[]>([]);
   const ref = useRef(null);
+  console.log(products);
 
   useClickAway(ref, () => {
     setFocused(false);
@@ -23,7 +24,7 @@ export const SearchInput = ({ className }: Props) => {
 
   const onClikItem = () => {
     setFocused(false);
-    setSearchQuery('');
+    setSearchQuery("");
     setProducts([]);
   };
 
@@ -32,7 +33,7 @@ export const SearchInput = ({ className }: Props) => {
       Api.products.search(searchQuery).then((data) => setProducts(data));
     },
     500,
-    [searchQuery]
+    [searchQuery],
   );
 
   return (
@@ -40,7 +41,7 @@ export const SearchInput = ({ className }: Props) => {
       {focused && (
         <div className="fixed top-0 left-0 right-0 bottom-0 bg-black/50 z-30" />
       )}
-      <div ref={ref} className={cn('relative rounded-xl z-30', className)}>
+      <div ref={ref} className={cn("relative rounded-xl z-30", className)}>
         <SearchIcon className="absolute top-1/2 translate-y-[-50%] left-3 h-5 text-red-500-400" />
         <input
           value={searchQuery}
@@ -54,8 +55,8 @@ export const SearchInput = ({ className }: Props) => {
         {products.length > 0 && (
           <div
             className={cn(
-              'absolute w-full bg-white rounded-xl top-14 shadow-md transition-all duration-200 invisible opacity-0 z-30 p-2',
-              focused && 'visible opacity-100 top-12'
+              "absolute w-full bg-white rounded-xl top-14 shadow-md transition-all duration-200 invisible opacity-0 z-30 p-2",
+              focused && "visible opacity-100 top-12",
             )}
           >
             {products.map((product) => (
