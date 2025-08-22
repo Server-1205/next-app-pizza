@@ -8,9 +8,10 @@ import { findPizzas, GetSearchParams } from '@/lib/find-pizzas';
 export default async function Home({
   searchParams,
 }: {
-  searchParams: GetSearchParams;
+  searchParams: Promise<GetSearchParams>;
 }) {
-  const categories = await findPizzas(searchParams);
+  const params = await searchParams;
+  const categories = await findPizzas(params);
 
   return (
     <>

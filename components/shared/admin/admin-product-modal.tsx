@@ -13,6 +13,7 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { Plus, Trash2 } from 'lucide-react';
+import toast from 'react-hot-toast';
 
 interface ProductItem {
   id?: number;
@@ -110,6 +111,27 @@ export const AdminProductModal: React.FC<AdminProductModalProps> = ({
     setLoading(true);
 
     try {
+      // Валидация
+      if (!formData.name.trim()) {
+        toast.error('Название продукта обязательно');
+        return;
+      }
+      
+      if (!formData.categoryId) {
+        toast.error('Категория обязательна');
+        return;
+      }
+      
+      if (!formData.imageUrl.trim()) {
+        toast.error('URL изображения обязателен');
+        return;
+      }
+      
+      if (items.length === 0 || items.some(item => item.price <= 0)) {
+        toast.error('Добавьте хотя бы один вариант продукта с ценой больше 0');
+        return;
+      }
+
       const url = product 
         ? `/api/admin/products/${product.id}`
         : '/api/admin/products';
@@ -130,10 +152,15 @@ export const AdminProductModal: React.FC<AdminProductModalProps> = ({
       });
 
       if (response.ok) {
+        toast.success(product ? 'Продукт обновлен!' : 'Продукт создан!');
         onSave();
+      } else {
+        const errorData = await response.json();
+        toast.error(errorData.error || 'Ошибка сохранения продукта');
       }
     } catch (error) {
       console.error('Ошибка сохранения продукта:', error);
+      toast.error('Произошла ошибка при сохранении продукта');
     } finally {
       setLoading(false);
     }
@@ -147,9 +174,13 @@ export const AdminProductModal: React.FC<AdminProductModalProps> = ({
     setItems(items.filter((_, i) => i !== index));
   };
 
-  const updateItem = (index: number, field: keyof ProductItem, value: number) => {
+  const updateItem = (index: number, field: keyof ProductItem, value: number | undefined) => {
     const updatedItems = [...items];
-    updatedItems[index] = { ...updatedItems[index], [field]: value };
+    if (field === 'price') {
+      updatedItems[index] = { ...updatedItems[index], [field]: value || 0 };
+    } else {
+      updatedItems[index] = { ...updatedItems[index], [field]: value };
+    }
     setItems(updatedItems);
   };
 
@@ -239,7 +270,7 @@ export const AdminProductModal: React.FC<AdminProductModalProps> = ({
                     <Input
                       type="number"
                       value={item.size || ''}
-                      onChange={(e) => updateItem(index, 'size', parseInt(e.target.value) || undefined)}
+                      onChange={(e) => updateItem(index, 'size', e.target.value ? parseInt(e.target.value) : undefined)}
                       placeholder="Опционально"
                     />
                   </div>

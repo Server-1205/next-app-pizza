@@ -1,11 +1,11 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getServerSession } from 'next-auth';
-import { authOptions } from '@/app/api/auth/[...nextauth]/route';
+import { authOptions } from '@/lib/auth-options';
 import { prisma } from '@/prisma/prisma-client';
 
 export async function PUT(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
     const session = await getServerSession(authOptions);
@@ -17,7 +17,8 @@ export async function PUT(
       );
     }
 
-    const productId = parseInt(params.id);
+    const { id } = await params;
+    const productId = parseInt(id);
     const { name, imageUrl, categoryId, items, ingredientIds } = await request.json();
 
     // Удаляем старые варианты продукта
@@ -57,7 +58,7 @@ export async function PUT(
 
 export async function DELETE(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
     const session = await getServerSession(authOptions);
@@ -69,7 +70,8 @@ export async function DELETE(
       );
     }
 
-    const productId = parseInt(params.id);
+    const { id } = await params;
+    const productId = parseInt(id);
 
     // Сначала удаляем связанные ProductItem
     await prisma.productItem.deleteMany({

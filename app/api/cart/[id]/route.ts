@@ -4,11 +4,11 @@ import { NextRequest, NextResponse } from 'next/server';
 
 export async function PATCH(
   req: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
-    console.log(params);
-    const id = params.id;
+    const { id } = await params;
+    console.log(id);
     const data = await req.json();
     const token = req.cookies.get('cartToken')?.value;
 
@@ -54,10 +54,11 @@ export async function PATCH(
 
 export async function DELETE(
   req: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
-    const id = Number(params.id);
+    const { id: idString } = await params;
+    const id = Number(idString);
     const token = req.cookies.get('cartToken')?.value;
 
     if (!token) {

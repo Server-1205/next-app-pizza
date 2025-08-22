@@ -5,14 +5,12 @@ import { Title } from '@/components/ui/title';
 import { prisma } from '@/prisma/prisma-client';
 import { notFound } from 'next/navigation';
 
-interface Props {
-  className?: string;
-  params: {
-    id: string;
-  };
-}
-
-const Product = async ({ params: { id } }: Props) => {
+export default async function Product({ 
+  params 
+}: { 
+  params: Promise<{ id: string }> 
+}) {
+  const { id } = await params;
   const product = await prisma.product.findFirst({ where: { id: Number(id) } });
 
   if (!product) {
@@ -38,6 +36,4 @@ const Product = async ({ params: { id } }: Props) => {
       </div>
     </Container>
   );
-};
-
-export default Product;
+}
