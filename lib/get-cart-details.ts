@@ -18,6 +18,14 @@ interface ReturnProps {
 }
 
 export function getCartDetails(data: CartDTO): ReturnProps {
+  // Защита от undefined/null данных
+  if (!data || !data.items) {
+    return {
+      totalAmount: 0,
+      items: [],
+    };
+  }
+
   const items = data.items.map((item) => ({
     id: item.id,
     quantity: item.quantity,
@@ -33,7 +41,7 @@ export function getCartDetails(data: CartDTO): ReturnProps {
   }));
 
   return {
-    totalAmount: data.totalAmount,
+    totalAmount: data.totalAmount || 0,
     items,
   };
 }

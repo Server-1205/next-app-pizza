@@ -36,11 +36,18 @@ export const useCartStore = create<CartState>()((set) => ({
       set({ loading: true, error: false });
 
       const data = await Api.cart.getCart();
-      console.log(data);
-      set(getCartDetails(data));
+      console.log('Cart data received:', data);
+      
+      // Дополнительная проверка данных
+      if (data && typeof data === 'object') {
+        set(getCartDetails(data));
+      } else {
+        console.warn('Invalid cart data received:', data);
+        set({ items: [], totalAmount: 0, error: false });
+      }
     } catch (error) {
-      console.error(error);
-      set({ error: true });
+      console.error('Error fetching cart items:', error);
+      set({ error: true, items: [], totalAmount: 0 });
     } finally {
       set({ loading: false });
     }
