@@ -1,9 +1,10 @@
-﻿import { Container } from '@/components/shared/container';
+﻿import { PageLoader } from '@/components/shared/page-loader';
 
 export default function Loading() {
   return (
-    <Container>
-      <div>Loading...</div>
-    </Container>
+    <PageLoader 
+      text="Готовим для вас..."
+      description="Загружаем самые вкусные пиццы и ингредиенты"
+    />
   );
 }
