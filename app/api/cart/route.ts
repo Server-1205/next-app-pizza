@@ -40,11 +40,11 @@ export async function GET(reg: NextRequest) {
 
     return NextResponse.json(userCart || { totalAmount: 0, items: [] });
   } catch (error) {
-    console.error('[CART_GET] Server error:', error);
+    console.error("[CART_GET] Server error:", error);
     // Возвращаем безопасный fallback
     return NextResponse.json(
-      { totalAmount: 0, items: [], error: 'Failed to fetch cart' }, 
-      { status: 500 }
+      { totalAmount: 0, items: [], error: "Failed to fetch cart" },
+      { status: 500 },
     );
   }
 }

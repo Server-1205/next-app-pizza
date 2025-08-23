@@ -1,5 +1,5 @@
-﻿import { CartDTO } from '@/services/dto/cart.dto';
-import { cartCalcItemTotalPrice } from './cart-calc-item-total-price';
+﻿import { CartDTO } from "@/services/dto/cart.dto";
+import { cartCalcItemTotalPrice } from "./cart-calc-item-total-price";
 
 export type CartStateItem = {
   id: number;

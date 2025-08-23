@@ -1,7 +1,7 @@
-﻿import { CartStateItem, getCartDetails } from '@/lib/get-cart-details';
-import { Api } from '@/services/api-client';
-import { CreateCartItemValues } from '@/services/dto/cart.dto';
-import { create } from 'zustand';
+﻿import { CartStateItem, getCartDetails } from "@/lib/get-cart-details";
+import { Api } from "@/services/api-client";
+import { CreateCartItemValues } from "@/services/dto/cart.dto";
+import { create } from "zustand";
 
 export type IcartItem = {
   id: number;
@@ -36,17 +36,17 @@ export const useCartStore = create<CartState>()((set) => ({
       set({ loading: true, error: false });
 
       const data = await Api.cart.getCart();
-      console.log('Cart data received:', data);
-      
+      console.log("Cart data received:", data);
+
       // Дополнительная проверка данных
-      if (data && typeof data === 'object') {
+      if (data && typeof data === "object") {
         set(getCartDetails(data));
       } else {
-        console.warn('Invalid cart data received:', data);
+        console.warn("Invalid cart data received:", data);
         set({ items: [], totalAmount: 0, error: false });
       }
     } catch (error) {
-      console.error('Error fetching cart items:', error);
+      console.error("Error fetching cart items:", error);
       set({ error: true, items: [], totalAmount: 0 });
     } finally {
       set({ loading: false });
