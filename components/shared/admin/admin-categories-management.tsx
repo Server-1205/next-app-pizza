@@ -1,13 +1,18 @@
-'use client';
+"use client";
 
-import { useEffect, useState } from 'react';
-import { Card } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import { Skeleton } from '@/components/ui/skeleton';
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
-import { Plus, Edit, Trash2, Search } from 'lucide-react';
+import { useEffect, useState } from "react";
+import { Card } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Skeleton } from "@/components/ui/skeleton";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import { Plus, Edit, Trash2, Search } from "lucide-react";
 
 interface Category {
   id: number;
@@ -22,10 +27,10 @@ interface Category {
 export const AdminCategoriesManagement: React.FC = () => {
   const [categories, setCategories] = useState<Category[]>([]);
   const [loading, setLoading] = useState(true);
-  const [searchTerm, setSearchTerm] = useState('');
+  const [searchTerm, setSearchTerm] = useState("");
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingCategory, setEditingCategory] = useState<Category | null>(null);
-  const [formData, setFormData] = useState({ name: '' });
+  const [formData, setFormData] = useState({ name: "" });
   const [submitting, setSubmitting] = useState(false);
 
   useEffect(() => {
@@ -35,11 +40,11 @@ export const AdminCategoriesManagement: React.FC = () => {
   const fetchCategories = async () => {
     try {
       setLoading(true);
-      const response = await fetch('/api/admin/categories/with-counts');
+      const response = await fetch("/api/admin/categories/with-counts");
       const data = await response.json();
       setCategories(data);
     } catch (error) {
-      console.error('Ошибка загрузки категорий:', error);
+      console.error("Ошибка загрузки категорий:", error);
     } finally {
       setLoading(false);
     }
@@ -47,7 +52,7 @@ export const AdminCategoriesManagement: React.FC = () => {
 
   const handleCreateCategory = () => {
     setEditingCategory(null);
-    setFormData({ name: '' });
+    setFormData({ name: "" });
     setIsModalOpen(true);
   };
 
@@ -62,16 +67,16 @@ export const AdminCategoriesManagement: React.FC = () => {
     setSubmitting(true);
 
     try {
-      const url = editingCategory 
+      const url = editingCategory
         ? `/api/admin/categories/${editingCategory.id}`
-        : '/api/admin/categories/create';
-      
-      const method = editingCategory ? 'PUT' : 'POST';
+        : "/api/admin/categories/create";
+
+      const method = editingCategory ? "PUT" : "POST";
 
       const response = await fetch(url, {
         method,
         headers: {
-          'Content-Type': 'application/json',
+          "Content-Type": "application/json",
         },
         body: JSON.stringify(formData),
       });
@@ -79,43 +84,51 @@ export const AdminCategoriesManagement: React.FC = () => {
       if (response.ok) {
         fetchCategories();
         setIsModalOpen(false);
-        setFormData({ name: '' });
+        setFormData({ name: "" });
         setEditingCategory(null);
       }
     } catch (error) {
-      console.error('Ошибка сохранения категории:', error);
+      console.error("Ошибка сохранения категории:", error);
     } finally {
       setSubmitting(false);
     }
   };
 
   const deleteCategory = async (categoryId: number) => {
-    if (!confirm('Вы уверены, что хотите удалить эту категорию? Все связанные продукты также будут удалены.')) {
+    if (
+      !confirm(
+        "Вы уверены, что хотите удалить эту категорию? Все связанные продукты также будут удалены.",
+      )
+    ) {
       return;
     }
 
     try {
       const response = await fetch(`/api/admin/categories/${categoryId}`, {
-        method: 'DELETE',
+        method: "DELETE",
       });
 
       if (response.ok) {
-        setCategories(categories.filter(category => category.id !== categoryId));
+        setCategories(
+          categories.filter((category) => category.id !== categoryId),
+        );
       }
     } catch (error) {
-      console.error('Ошибка удаления категории:', error);
+      console.error("Ошибка удаления категории:", error);
     }
   };
 
-  const filteredCategories = categories.filter(category =>
-    category.name.toLowerCase().includes(searchTerm.toLowerCase())
+  const filteredCategories = categories.filter((category) =>
+    category.name.toLowerCase().includes(searchTerm.toLowerCase()),
   );
 
   return (
     <div className="space-y-6">
       <div className="flex justify-between items-center">
         <div>
-          <h2 className="text-3xl font-bold text-gray-900">Управление категориями</h2>
+          <h2 className="text-3xl font-bold text-gray-900">
+            Управление категориями
+          </h2>
           <p className="mt-2 text-gray-600">
             Создавайте, редактируйте и управляйте категориями продуктов
           </p>
@@ -171,13 +184,14 @@ export const AdminCategoriesManagement: React.FC = () => {
                     Продуктов: {category._count?.products || 0}
                   </p>
                   <p className="text-xs text-gray-500">
-                    Создана: {new Date(category.createdAt).toLocaleDateString('ru-RU')}
+                    Создана:{" "}
+                    {new Date(category.createdAt).toLocaleDateString("ru-RU")}
                   </p>
                 </div>
 
                 <div className="flex gap-2">
-                  <Button 
-                    variant="outline" 
+                  <Button
+                    variant="outline"
                     size="sm"
                     onClick={() => handleEditCategory(category)}
                   >
@@ -189,9 +203,10 @@ export const AdminCategoriesManagement: React.FC = () => {
                     size="sm"
                     onClick={() => deleteCategory(category.id)}
                     disabled={(category._count?.products || 0) > 0}
-                    title={(category._count?.products || 0) > 0 
-                      ? 'Нельзя удалить категорию с продуктами' 
-                      : 'Удалить категорию'
+                    title={
+                      (category._count?.products || 0) > 0
+                        ? "Нельзя удалить категорию с продуктами"
+                        : "Удалить категорию"
                     }
                   >
                     <Trash2 className="h-4 w-4 mr-2" />
@@ -209,7 +224,9 @@ export const AdminCategoriesManagement: React.FC = () => {
         <DialogContent>
           <DialogHeader>
             <DialogTitle>
-              {editingCategory ? 'Редактировать категорию' : 'Создать категорию'}
+              {editingCategory
+                ? "Редактировать категорию"
+                : "Создать категорию"}
             </DialogTitle>
           </DialogHeader>
 
@@ -219,23 +236,25 @@ export const AdminCategoriesManagement: React.FC = () => {
               <Input
                 id="name"
                 value={formData.name}
-                onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                onChange={(e) =>
+                  setFormData({ ...formData, name: e.target.value })
+                }
                 placeholder="Введите название категории"
                 required
               />
             </div>
 
             <div className="flex justify-end gap-3">
-              <Button 
-                type="button" 
-                variant="outline" 
+              <Button
+                type="button"
+                variant="outline"
                 onClick={() => setIsModalOpen(false)}
                 disabled={submitting}
               >
                 Отмена
               </Button>
               <Button type="submit" disabled={submitting}>
-                {submitting ? 'Сохранение...' : 'Сохранить'}
+                {submitting ? "Сохранение..." : "Сохранить"}
               </Button>
             </div>
           </form>

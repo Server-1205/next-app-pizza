@@ -1,14 +1,14 @@
-﻿import { Container } from '@/components/shared/container';
-import { GroupVariants } from '@/components/shared/group-variants';
-import { PizzaImage } from '@/components/shared/pizza-image';
-import { Title } from '@/components/ui/title';
-import { prisma } from '@/prisma/prisma-client';
-import { notFound } from 'next/navigation';
+﻿import { Container } from "@/components/shared/container";
+import { GroupVariants } from "@/components/shared/group-variants";
+import { PizzaImage } from "@/components/shared/pizza-image";
+import { Title } from "@/components/ui/title";
+import { prisma } from "@/prisma/prisma-client";
+import { notFound } from "next/navigation";
 
-export default async function Product({ 
-  params 
-}: { 
-  params: Promise<{ id: string }> 
+export default async function Product({
+  params,
+}: {
+  params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
   const product = await prisma.product.findFirst({ where: { id: Number(id) } });

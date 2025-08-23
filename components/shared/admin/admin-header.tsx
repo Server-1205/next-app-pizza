@@ -1,8 +1,8 @@
-'use client';
+"use client";
 
-import { LogOut, User } from 'lucide-react';
-import { signOut } from 'next-auth/react';
-import { Button } from '@/components/ui/button';
+import { LogOut, User } from "lucide-react";
+import { signOut } from "next-auth/react";
+import { Button } from "@/components/ui/button";
 
 interface AdminHeaderProps {
   user: {
@@ -23,17 +23,17 @@ export const AdminHeader: React.FC<AdminHeaderProps> = ({ user }) => {
             Управление пиццерией Next Pizza
           </p>
         </div>
-        
+
         <div className="flex items-center gap-4">
           <div className="flex items-center gap-2 text-sm">
             <User className="h-4 w-4" />
             <span className="font-medium">{user.name || user.email}</span>
           </div>
-          
+
           <Button
             variant="outline"
             size="sm"
-            onClick={() => signOut({ callbackUrl: '/' })}
+            onClick={() => signOut({ callbackUrl: "/" })}
             className="flex items-center gap-2"
           >
             <LogOut className="h-4 w-4" />

@@ -1,6 +1,6 @@
-﻿import { ChooseProductModal } from '@/components/shared/modal/choose-product-modal';
-import { prisma } from '@/prisma/prisma-client';
-import { notFound } from 'next/navigation';
+﻿import { ChooseProductModal } from "@/components/shared/modal/choose-product-modal";
+import { prisma } from "@/prisma/prisma-client";
+import { notFound } from "next/navigation";
 
 export default async function ProductModatl({
   params,

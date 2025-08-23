@@ -1,9 +1,9 @@
-import { Container } from '@/components/shared/container';
-import { Filters } from '@/components/shared/filters';
-import { ProductsListGroup } from '@/components/shared/products-group-list';
-import { TopBar } from '@/components/shared/top-bar';
-import { Title } from '@/components/ui/title';
-import { findPizzas, GetSearchParams } from '@/lib/find-pizzas';
+import { Container } from "@/components/shared/container";
+import { Filters } from "@/components/shared/filters";
+import { ProductsListGroup } from "@/components/shared/products-group-list";
+import { TopBar } from "@/components/shared/top-bar";
+import { Title } from "@/components/ui/title";
+import { findPizzas, GetSearchParams } from "@/lib/find-pizzas";
 
 export default async function Home({
   searchParams,
@@ -41,7 +41,7 @@ export default async function Home({
                         listClassName="gap-[50px]"
                         className="mb-10"
                       />
-                    )
+                    ),
                 )}
             </div>
           </div>

@@ -1,22 +1,19 @@
-import { NextResponse } from 'next/server';
-import { getServerSession } from 'next-auth';
-import { authOptions } from '@/lib/auth-options';
-import { prisma } from '@/prisma/prisma-client';
+import { NextResponse } from "next/server";
+import { getServerSession } from "next-auth";
+import { authOptions } from "@/lib/auth-options";
+import { prisma } from "@/prisma/prisma-client";
 
 export async function GET() {
   try {
     const session = await getServerSession(authOptions);
 
-    if (!session?.user || session.user.role !== 'ADMIN') {
-      return NextResponse.json(
-        { error: 'Доступ запрещен' },
-        { status: 403 }
-      );
+    if (!session?.user || session.user.role !== "ADMIN") {
+      return NextResponse.json({ error: "Доступ запрещен" }, { status: 403 });
     }
 
     const orders = await prisma.order.findMany({
       orderBy: {
-        createdAt: 'desc',
+        createdAt: "desc",
       },
       include: {
         user: {
@@ -31,10 +28,10 @@ export async function GET() {
 
     return NextResponse.json(orders);
   } catch (error) {
-    console.error('Ошибка получения заказов:', error);
+    console.error("Ошибка получения заказов:", error);
     return NextResponse.json(
-      { error: 'Внутренняя ошибка сервера' },
-      { status: 500 }
+      { error: "Внутренняя ошибка сервера" },
+      { status: 500 },
     );
   }
 }

@@ -1,20 +1,17 @@
-import { NextRequest, NextResponse } from 'next/server';
-import { getServerSession } from 'next-auth';
-import { authOptions } from '@/lib/auth-options';
-import { prisma } from '@/prisma/prisma-client';
+import { NextRequest, NextResponse } from "next/server";
+import { getServerSession } from "next-auth";
+import { authOptions } from "@/lib/auth-options";
+import { prisma } from "@/prisma/prisma-client";
 
 export async function PUT(
   request: NextRequest,
-  { params }: { params: Promise<{ id: string }> }
+  { params }: { params: Promise<{ id: string }> },
 ) {
   try {
     const session = await getServerSession(authOptions);
 
-    if (!session?.user || session.user.role !== 'ADMIN') {
-      return NextResponse.json(
-        { error: 'Доступ запрещен' },
-        { status: 403 }
-      );
+    if (!session?.user || session.user.role !== "ADMIN") {
+      return NextResponse.json({ error: "Доступ запрещен" }, { status: 403 });
     }
 
     const { id } = await params;
@@ -23,16 +20,16 @@ export async function PUT(
 
     // Проверяем, что категория с таким именем не существует (кроме текущей)
     const existingCategory = await prisma.category.findFirst({
-      where: { 
+      where: {
         name,
-        NOT: { id: categoryId }
+        NOT: { id: categoryId },
       },
     });
 
     if (existingCategory) {
       return NextResponse.json(
-        { error: 'Категория с таким названием уже существует' },
-        { status: 400 }
+        { error: "Категория с таким названием уже существует" },
+        { status: 400 },
       );
     }
 
@@ -43,26 +40,23 @@ export async function PUT(
 
     return NextResponse.json(category);
   } catch (error) {
-    console.error('Ошибка обновления категории:', error);
+    console.error("Ошибка обновления категории:", error);
     return NextResponse.json(
-      { error: 'Внутренняя ошибка сервера' },
-      { status: 500 }
+      { error: "Внутренняя ошибка сервера" },
+      { status: 500 },
     );
   }
 }
 
 export async function DELETE(
   request: NextRequest,
-  { params }: { params: Promise<{ id: string }> }
+  { params }: { params: Promise<{ id: string }> },
 ) {
   try {
     const session = await getServerSession(authOptions);
 
-    if (!session?.user || session.user.role !== 'ADMIN') {
-      return NextResponse.json(
-        { error: 'Доступ запрещен' },
-        { status: 403 }
-      );
+    if (!session?.user || session.user.role !== "ADMIN") {
+      return NextResponse.json({ error: "Доступ запрещен" }, { status: 403 });
     }
 
     const { id } = await params;
@@ -75,8 +69,8 @@ export async function DELETE(
 
     if (productsCount > 0) {
       return NextResponse.json(
-        { error: 'Нельзя удалить категорию, которая содержит продукты' },
-        { status: 400 }
+        { error: "Нельзя удалить категорию, которая содержит продукты" },
+        { status: 400 },
       );
     }
 
@@ -86,10 +80,10 @@ export async function DELETE(
 
     return NextResponse.json({ success: true });
   } catch (error) {
-    console.error('Ошибка удаления категории:', error);
+    console.error("Ошибка удаления категории:", error);
     return NextResponse.json(
-      { error: 'Внутренняя ошибка сервера' },
-      { status: 500 }
+      { error: "Внутренняя ошибка сервера" },
+      { status: 500 },
     );
   }
 }

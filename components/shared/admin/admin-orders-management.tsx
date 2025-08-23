@@ -1,20 +1,20 @@
-'use client';
+"use client";
 
-import { useEffect, useState } from 'react';
-import { Card } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
-import { Skeleton } from '@/components/ui/skeleton';
+import { useEffect, useState } from "react";
+import { Card } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { Skeleton } from "@/components/ui/skeleton";
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from '@/components/ui/select';
-import { Eye, Trash2, Search } from 'lucide-react';
-import { Input } from '@/components/ui/input';
-import { OrderStatus } from '@prisma/client';
+} from "@/components/ui/select";
+import { Eye, Trash2, Search } from "lucide-react";
+import { Input } from "@/components/ui/input";
+import { OrderStatus } from "@prisma/client";
 
 interface OrderItem {
   id: number;
@@ -36,23 +36,23 @@ interface OrderItem {
 }
 
 const statusLabels = {
-  PENDING: 'В ожидании',
-  CUCCEEDED: 'Выполнен',
-  CANCELED: 'Отменен',
+  PENDING: "В ожидании",
+  CUCCEEDED: "Выполнен",
+  CANCELED: "Отменен",
 };
 
 const statusColors = {
-  PENDING: 'bg-yellow-100 text-yellow-800',
-  CUCCEEDED: 'bg-green-100 text-green-800',
-  CANCELED: 'bg-red-100 text-red-800',
+  PENDING: "bg-yellow-100 text-yellow-800",
+  CUCCEEDED: "bg-green-100 text-green-800",
+  CANCELED: "bg-red-100 text-red-800",
 };
 
 export const AdminOrdersManagement: React.FC = () => {
   const [orders, setOrders] = useState<OrderItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [updating, setUpdating] = useState<number | null>(null);
-  const [searchTerm, setSearchTerm] = useState('');
-  const [statusFilter, setStatusFilter] = useState<string>('ALL');
+  const [searchTerm, setSearchTerm] = useState("");
+  const [statusFilter, setStatusFilter] = useState<string>("ALL");
 
   useEffect(() => {
     fetchOrders();
@@ -61,11 +61,11 @@ export const AdminOrdersManagement: React.FC = () => {
   const fetchOrders = async () => {
     try {
       setLoading(true);
-      const response = await fetch('/api/admin/orders');
+      const response = await fetch("/api/admin/orders");
       const data = await response.json();
       setOrders(data);
     } catch (error) {
-      console.error('Ошибка загрузки заказов:', error);
+      console.error("Ошибка загрузки заказов:", error);
     } finally {
       setLoading(false);
     }
@@ -75,61 +75,64 @@ export const AdminOrdersManagement: React.FC = () => {
     try {
       setUpdating(orderId);
       const response = await fetch(`/api/admin/orders/${orderId}`, {
-        method: 'PATCH',
+        method: "PATCH",
         headers: {
-          'Content-Type': 'application/json',
+          "Content-Type": "application/json",
         },
         body: JSON.stringify({ status: newStatus }),
       });
 
       if (response.ok) {
-        setOrders(orders.map(order => 
-          order.id === orderId 
-            ? { ...order, status: newStatus }
-            : order
-        ));
+        setOrders(
+          orders.map((order) =>
+            order.id === orderId ? { ...order, status: newStatus } : order,
+          ),
+        );
       }
     } catch (error) {
-      console.error('Ошибка обновления статуса заказа:', error);
+      console.error("Ошибка обновления статуса заказа:", error);
     } finally {
       setUpdating(null);
     }
   };
 
   const deleteOrder = async (orderId: number) => {
-    if (!confirm('Вы уверены, что хотите удалить этот заказ?')) {
+    if (!confirm("Вы уверены, что хотите удалить этот заказ?")) {
       return;
     }
 
     try {
       const response = await fetch(`/api/admin/orders/${orderId}`, {
-        method: 'DELETE',
+        method: "DELETE",
       });
 
       if (response.ok) {
-        setOrders(orders.filter(order => order.id !== orderId));
+        setOrders(orders.filter((order) => order.id !== orderId));
       }
     } catch (error) {
-      console.error('Ошибка удаления заказа:', error);
+      console.error("Ошибка удаления заказа:", error);
     }
   };
 
-  const filteredOrders = orders.filter(order => {
-    const matchesSearch = 
+  const filteredOrders = orders.filter((order) => {
+    const matchesSearch =
       order.fullName.toLowerCase().includes(searchTerm.toLowerCase()) ||
       order.email.toLowerCase().includes(searchTerm.toLowerCase()) ||
       order.phone.includes(searchTerm) ||
       order.token.toLowerCase().includes(searchTerm.toLowerCase());
-    
-    const matchesStatus = statusFilter === 'ALL' || order.status === statusFilter;
-    
+
+    const matchesStatus =
+      statusFilter === "ALL" || order.status === statusFilter;
+
     return matchesSearch && matchesStatus;
   });
 
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="text-3xl font-bold text-gray-900">Управление заказами</h2>
+        <h2 className="text-3xl font-bold text-gray-900">
+          Управление заказами
+        </h2>
         <p className="mt-2 text-gray-600">
           Просматривайте и управляйте всеми заказами
         </p>
@@ -205,7 +208,7 @@ export const AdminOrdersManagement: React.FC = () => {
                       Заказ #{order.token}
                     </h3>
                     <p className="text-sm text-gray-600">
-                      {new Date(order.createdAt).toLocaleString('ru-RU')}
+                      {new Date(order.createdAt).toLocaleString("ru-RU")}
                     </p>
                   </div>
                   <Badge className={statusColors[order.status]}>
@@ -216,7 +219,9 @@ export const AdminOrdersManagement: React.FC = () => {
                 {/* Информация о заказе */}
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
                   <div>
-                    <p className="font-medium text-gray-900">{order.fullName}</p>
+                    <p className="font-medium text-gray-900">
+                      {order.fullName}
+                    </p>
                     <p className="text-gray-600">{order.email}</p>
                     <p className="text-gray-600">{order.phone}</p>
                   </div>
@@ -238,10 +243,12 @@ export const AdminOrdersManagement: React.FC = () => {
                     <Eye className="h-4 w-4 mr-2" />
                     Просмотр
                   </Button>
-                  
+
                   <Select
                     value={order.status}
-                    onValueChange={(value) => updateOrderStatus(order.id, value as OrderStatus)}
+                    onValueChange={(value) =>
+                      updateOrderStatus(order.id, value as OrderStatus)
+                    }
                     disabled={updating === order.id}
                   >
                     <SelectTrigger className="w-48">

@@ -1,20 +1,20 @@
-'use client';
+"use client";
 
-import { useEffect, useState } from 'react';
-import { Card } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
-import { Skeleton } from '@/components/ui/skeleton';
-import { Input } from '@/components/ui/input';
+import { useEffect, useState } from "react";
+import { Card } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { Skeleton } from "@/components/ui/skeleton";
+import { Input } from "@/components/ui/input";
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from '@/components/ui/select';
-import { Plus, Edit, Trash2, Search, Eye } from 'lucide-react';
-import { AdminProductModal } from './admin-product-modal';
+} from "@/components/ui/select";
+import { Plus, Edit, Trash2, Search, Eye } from "lucide-react";
+import { AdminProductModal } from "./admin-product-modal";
 
 interface ProductItem {
   id: number;
@@ -50,8 +50,8 @@ export const AdminProductsManagement: React.FC = () => {
   const [products, setProducts] = useState<Product[]>([]);
   const [categories, setCategories] = useState<Category[]>([]);
   const [loading, setLoading] = useState(true);
-  const [searchTerm, setSearchTerm] = useState('');
-  const [categoryFilter, setCategoryFilter] = useState<string>('ALL');
+  const [searchTerm, setSearchTerm] = useState("");
+  const [categoryFilter, setCategoryFilter] = useState<string>("ALL");
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingProduct, setEditingProduct] = useState<Product | null>(null);
 
@@ -63,11 +63,11 @@ export const AdminProductsManagement: React.FC = () => {
   const fetchProducts = async () => {
     try {
       setLoading(true);
-      const response = await fetch('/api/admin/products');
+      const response = await fetch("/api/admin/products");
       const data = await response.json();
       setProducts(data);
     } catch (error) {
-      console.error('Ошибка загрузки продуктов:', error);
+      console.error("Ошибка загрузки продуктов:", error);
     } finally {
       setLoading(false);
     }
@@ -75,29 +75,29 @@ export const AdminProductsManagement: React.FC = () => {
 
   const fetchCategories = async () => {
     try {
-      const response = await fetch('/api/admin/categories');
+      const response = await fetch("/api/admin/categories");
       const data = await response.json();
       setCategories(data);
     } catch (error) {
-      console.error('Ошибка загрузки категорий:', error);
+      console.error("Ошибка загрузки категорий:", error);
     }
   };
 
   const deleteProduct = async (productId: number) => {
-    if (!confirm('Вы уверены, что хотите удалить этот продукт?')) {
+    if (!confirm("Вы уверены, что хотите удалить этот продукт?")) {
       return;
     }
 
     try {
       const response = await fetch(`/api/admin/products/${productId}`, {
-        method: 'DELETE',
+        method: "DELETE",
       });
 
       if (response.ok) {
-        setProducts(products.filter(product => product.id !== productId));
+        setProducts(products.filter((product) => product.id !== productId));
       }
     } catch (error) {
-      console.error('Ошибка удаления продукта:', error);
+      console.error("Ошибка удаления продукта:", error);
     }
   };
 
@@ -117,28 +117,36 @@ export const AdminProductsManagement: React.FC = () => {
     setEditingProduct(null);
   };
 
-  const filteredProducts = products.filter(product => {
-    const matchesSearch = product.name.toLowerCase().includes(searchTerm.toLowerCase());
-    const matchesCategory = categoryFilter === 'ALL' || product.categoryId.toString() === categoryFilter;
-    
+  const filteredProducts = products.filter((product) => {
+    const matchesSearch = product.name
+      .toLowerCase()
+      .includes(searchTerm.toLowerCase());
+    const matchesCategory =
+      categoryFilter === "ALL" ||
+      product.categoryId.toString() === categoryFilter;
+
     return matchesSearch && matchesCategory;
   });
 
   const getPriceRange = (items: ProductItem[]) => {
-    if (items.length === 0) return 'Нет вариантов';
-    
-    const prices = items.map(item => item.price);
+    if (items.length === 0) return "Нет вариантов";
+
+    const prices = items.map((item) => item.price);
     const minPrice = Math.min(...prices);
     const maxPrice = Math.max(...prices);
-    
-    return minPrice === maxPrice ? `₽${minPrice}` : `₽${minPrice} - ₽${maxPrice}`;
+
+    return minPrice === maxPrice
+      ? `₽${minPrice}`
+      : `₽${minPrice} - ₽${maxPrice}`;
   };
 
   return (
     <div className="space-y-6">
       <div className="flex justify-between items-center">
         <div>
-          <h2 className="text-3xl font-bold text-gray-900">Управление продуктами</h2>
+          <h2 className="text-3xl font-bold text-gray-900">
+            Управление продуктами
+          </h2>
           <p className="mt-2 text-gray-600">
             Создавайте, редактируйте и управляйте продуктами
           </p>
@@ -220,7 +228,7 @@ export const AdminProductsManagement: React.FC = () => {
                     {product.category.name}
                   </Badge>
                 </div>
-                
+
                 <div className="text-sm text-gray-600">
                   <p>Цена: {getPriceRange(product.items)}</p>
                   <p>Вариантов: {product.items.length}</p>
@@ -232,8 +240,8 @@ export const AdminProductsManagement: React.FC = () => {
                     <Eye className="h-4 w-4 mr-2" />
                     Просмотр
                   </Button>
-                  <Button 
-                    variant="outline" 
+                  <Button
+                    variant="outline"
                     size="sm"
                     onClick={() => handleEditProduct(product)}
                   >
